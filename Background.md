@@ -93,7 +93,7 @@ When dividing by the sum of the weights assigned to each sample, as opposed to t
 - $\hat \rho^{\pi, \gamma}_\text{WIS}$ *weighted importance-sampling*,
 - $\hat \rho^{\pi, \gamma}_\text{w}$ *weighted DICE*.
 
-For more detailed information:
-- [Background: Assumptions](Background:-Assumptions)
-- [Background: Estimators](Background:-Estimators)
-- [Background: Bellman equations](Background:-Bellman-equations)
+Get detailed information on:
+- [Assumptions](Background%3A%20Assumptions)
+- [Estimators](Background%3A%20Estimators)
+- [Bellman equations](Background%3A%20Bellman%20equations)
