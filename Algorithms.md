@@ -10,13 +10,14 @@ Click on an algorithm name to view detailed documentation, usage, and implementa
 
 These algorithms operate in environments with **discrete state and action spaces** and use exact tabular representations.
 
-- [`OnPE`](OnPE): On-policy evaluation using Monte Carlo returns.
-- [`IS`](IS): Off-policy evaluation using importance sampling.
-- [`TabularVafe`](TabularVafe): Estimates $Q^\pi(s, a)$ via Bellman evaluation.
-- [`TabularDice`](TabularDice): Estimates the correction ratio $w_{\pi/D}(s, a)$ via modified Bellman equations.
-- [`TabularDualDice`](TabularDualDice): Uses the primal DualDICE objective to estimate $w_{\pi/D}$.
-- [`TabularGradientDice`](TabularGradientDice): Optimizes the primal GradientDICE objective for $w_{\pi/D}$.
-- [`TabularSarsa`](TabularSarsa): Off-policy Expected SARSA using a fixed dataset.
+- [`OnPE`](Algorithms%3A-1.1.-OnPE): On-policy evaluation using Monte Carlo returns.
+- [`IS`](Algorithms%3A-1.2.-IS): Off-policy evaluation using importance sampling.
+- [`TabularSarsa`](Algorithms%3A-1.3.-TabularSarsa): Off-policy Expected SARSA using a fixed dataset.
+- [`TabularVafe`](Algorithms%3A-1.4.-TabularVafe): Estimates $Q^\pi(s, a)$ via Bellman evaluation.
+- [`TabularDice`](Algorithms%3A-1.5.-TabularDice): Estimates the correction ratio $w_{\pi/D}(s, a)$ via modified Bellman equations.
+- [`TabularDualDice`](Algorithms%3A-1.6.-TabularDualDice): Uses the primal DualDICE objective to estimate $w_{\pi/D}$.
+- [`TabularGradientDice`](Algorithms%3A-1.7.-TabularGradientDice): Optimizes the primal GradientDICE objective for $w_{\pi/D}$.
+
 
 ---
 
@@ -24,9 +25,9 @@ These algorithms operate in environments with **discrete state and action spaces
 
 These algorithms generalize DICE-based methods to **continuous or high-dimensional settings** using function approximation (e.g., MLPs) and stochastic optimization.
 
-- [`NeuralDualDice`](NeuralDualDice): DualDICE objective with SGD on neural networks.
-- [`NeuralGenDice`](NeuralGenDice): GenDICE objective using f-divergence-based dual optimization.
-- [`NeuralGradientDice`](NeuralGradientDice): GradientDICE objective using score-function-based optimization.
+- [`NeuralDualDice`](Algorithms%3A-2.1.-NeuralDualDice): DualDICE objective with SGD on neural networks.
+- [`NeuralGenDice`](Algorithms%3A-2.2.-NeuralGenDice): GenDICE objective using f-divergence-based dual optimization.
+- [`NeuralGradientDice`](Algorithms%3A-2.3.-NeuralGradientDice): GradientDICE objective using score-function-based optimization.
 
 ---
 
