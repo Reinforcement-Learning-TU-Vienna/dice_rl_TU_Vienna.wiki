@@ -92,3 +92,8 @@ We can define the *simple* or *non-weighted* Law of Large Numbers estimators
 When dividing by the sum of the weights assigned to each sample, as opposed to the number of samples, we obtain the *weighted* estimators
 - $\hat \rho^{\pi, \gamma}_\text{WIS}$ *weighted importance-sampling*,
 - $\hat \rho^{\pi, \gamma}_\text{w}$ *weighted DICE*.
+
+For more detailed information:
+- [Background: Assumptions](Background:-Assumptions)
+- [Background: Estimators](Background:-Estimators)
+- [Background: Bellman equations](Background:-Bellman-equations)
