@@ -10,8 +10,8 @@ def __init__(self, n_obs, n_act):
 
 **Args:**
 
-- `n_obs` (*int*): Number of observations (states) $|S|$
-- `n_act` (*int*): Number of discrete actions $|A|$
+- `n_obs` (*int*): Number of observations (states) $|S|$.
+- `n_act` (*int*): Number of discrete actions $|A|$.
 
 Initializes the tabular problem structure and loads model components using the subclass-implemented `get_distributions()` method.
 
@@ -23,10 +23,10 @@ def get_distributions(self):
 **Returns:**
 
 - `distributions` (*tuple*): tuple of distributions:
-    - `d0` (*np.ndarray*): Initial state distribution vector $d_0^\pi(s, a)$
-    - `dD` (*np.ndarray*): Dataset visitation distribution vector $d^D(s, a)$
-    - `P` (*np.ndarray*): Transition matrix $P^\pi((s,a),(s',a'))$, a square matrix of dimension $|S \times A|$
-    - `r` (*np.ndarray*): Expected reward vector $r(s, a)$
+    - `d0` (*np.ndarray*): Initial state distribution vector $d_0^\pi(s, a)$.
+    - `dD` (*np.ndarray*): Dataset visitation distribution vector $d^D(s, a)$.
+    - `P` (*np.ndarray*): Transition matrix $P^\pi((s,a),(s',a'))$, a square matrix of dimension $|S \times A|$.
+    - `r` (*np.ndarray*): Expected reward vector $r(s, a)$.
 
 > **Note:** You must implement this method in any subclass of `AnalyticalSolver`.
 
@@ -70,10 +70,10 @@ def solve(self, gamma, **kwargs):
 
 **Args:**
 
-- `gamma` (*float*): Discount factor $\gamma$
-- `primal_dual` (*str*, *kwargs*): One of `"dual"`, `"primal"`, or `"both"`
-- `pv_max_duality_gap` (*float*, *kwargs*): Maximum allowed difference when comparing primal vs. dual
-- `projected` (*bool*, *kwargs*): Whether to use a projection in Bellman solves
+- `gamma` (*float*): Discount factor $\gamma$.
+- `primal_dual` (*str*, *kwargs*): One of `"dual"`, `"primal"`, or `"both"`.
+- `pv_max_duality_gap` (*float*, *kwargs*): Maximum allowed difference when comparing primal vs. dual.
+- `projected` (*bool*, *kwargs*): Whether to use a projection in Bellman solves.
 
 **Returns:**
 
@@ -97,10 +97,10 @@ Computes error diagnostics between approximated and exact solutions.
 
 - `errors` (*dict*): Dictionary with entries:
     - `pv_error`: Absolute error in policy value.
-    - `sdc_L1_error`, `sdc_L2_error`: Error norms for the stationary distribution correction
-    - `bellman_L1_error`, `bellman_L2_error`: Bellman equation residuals
-    - `norm_error`: Deviation of $\sum_{ (s, a) \in S \times A } w_{\pi / D}(s, a) d^D(s, a)$ from $1$
-    - `negativity`: Fraction of mass assigned to negative components in stationary distribution correction
+    - `sdc_L1_error`, `sdc_L2_error`: Error norms for the stationary distribution correction.
+    - `bellman_L1_error`, `bellman_L2_error`: Bellman equation residuals.
+    - `norm_error`: Deviation of $\sum_{ (s, a) \in S \times A } w_{\pi / D}(s, a) d^D(s, a)$ from $1$.
+    - `negativity`: Fraction of mass assigned to negative components in stationary distribution correction.
 
 ## 📐 Utility
 
@@ -110,8 +110,8 @@ def get_index(self, obs, act=None):
 
 **Args:**
 
-- `obs` (*int* or *tensor*): Observation (state) $s$
-- `act` (*int* or *tensor* or *None*): Action $a$
+- `obs` (*int* or *tensor*): Observation (state) $s$.
+- `act` (*int* or *tensor* or *None*): Action $a$.
 
 **Returns:**
 
