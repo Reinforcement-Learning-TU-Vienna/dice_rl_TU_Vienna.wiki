@@ -17,16 +17,19 @@ The quantities involved in the Bellman equations are:
 Those are related by means of the following equations:
 
 - The state-action value function $Q^\pi$ solves the **forward Bellman equations** for $0 < \gamma < 1$:
+
 $$
 Q = r + \gamma P^\pi Q.
 $$
 
 - The stationary distribution $d^\pi$ solves the **backward Bellman equations** for $0 < \gamma \leq 1$:
+
 $$
 d = (1 - \gamma) d_0 + \gamma P^\pi_\top d.
 $$
 
 - The stationary distribution correction $w_{\pi / D}$ solves the **modified backward Bellman equations** for $0 < \gamma \leq 1$:
+
 $$
 D^D w = (1 - \gamma) d_0^\pi + \gamma P^\pi_\top D^D w.
 $$
@@ -72,7 +75,7 @@ Calls `solve_standard_forward_bellman_equations` to solve the forward Bellman Eq
 
 - `dD` (*np.ndarray*): Dataset distribution $d^D$
 - `r` (*np.ndarray*): Expected reward vector $r$
-- `P` (*np.ndarray*): Transition matrix $P$
+- `P` (*np.ndarray*): Transition matrix $P^\pi$
 - `gamma` (*float*): Discount factor $\gamma$
 - `projected` (*bool*): Whether to project onto support of $d^D$
 
@@ -110,7 +113,7 @@ Calls `solve_*_backward_bellman_equations`, where `*` is `standard` or `modified
 
 - `d0` (*np.ndarray*): Initial distribution $d^\pi_0$
 - `dD` (*np.ndarray*): Dataset distribution $d^D$
-- `P` (*np.ndarray*): Transition matrix $P$
+- `P` (*np.ndarray*): Transition matrix $P^\pi$
 - `gamma` (*float*): Discount factor $\gamma$
 - `modified` (*bool*): Whether to use the modified or standard backward Bellman equations
 - `projected` (*bool*): Whether to project onto the support of the dataset distribution $d^D$ before solving the Bellman equations
@@ -185,6 +188,7 @@ def test_avf(gamma, Q, P, r):
 ```
 
 Prints the average of the forward Bellman equation residual:
+
 $$
 r + \gamma P^\pi Q - Q.
 $$
@@ -195,11 +199,13 @@ def test_sd(gamma, d, d0, P):
 ```
 
 Prints the average of the backward Bellman equation residual:
+
 $$
 (1 - \gamma) d^\pi_0 + \gamma P^\pi d - d.
 $$
 
 Checks properties of the stationary distribution:
+
 $$
 d \geq 0, \quad \sum d = 1.
 $$
@@ -209,11 +215,13 @@ def test_sdc(gamma, w, d0, dD, P):
 ```
 
 Prints the average of the modified backward Bellman equation residual:
+
 $$
-(1 - \gamma) d_0 + \gamma P^\top D^D w - D^D w.
+(1 - \gamma) d_0 + \gamma P^\pi_\top D^D w - D^D w.
 $$
 
 Checks properties of the stationary distribution correction:
+
 $$
 w \geq 0, \quad \langle w, d^D \rangle = 1.
 $$
