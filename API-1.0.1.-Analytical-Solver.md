@@ -78,7 +78,7 @@ def solve(self, gamma, **kwargs):
 **Returns:**
 
 - `rho` (*float*): Estimated policy value $\rho^\pi$
-- `info` (*dict*): Extra data such as state-action value function $Q^\pi$ (`Q`), stationary distribution correction $w_{\pi / D} (`w`), and stationary distribution $d^\pi$ (`d`)
+- `info` (*dict*): Extra data such as state-action value function $Q^\pi$ (`Q`), stationary distribution correction $w_{\pi / D}$ (`w`), and stationary distribution $d^\pi$ (`d`)
 
 ## 📉 Error Analysis
 
