@@ -73,16 +73,16 @@ Calls `solve_standard_forward_bellman_equations` to solve the forward Bellman Eq
 
 **Args:**
 
-- `dD` (*np.ndarray*): Dataset distribution $d^D$
-- `r` (*np.ndarray*): Expected reward vector $r$
-- `P` (*np.ndarray*): Transition matrix $P^\pi$
-- `gamma` (*float*): Discount factor $\gamma$
-- `projected` (*bool*): Whether to project onto support of $d^D$
+- `dD` (*np.ndarray*): Dataset distribution $d^D$.
+- `r` (*np.ndarray*): Expected reward vector $r$.
+- `P` (*np.ndarray*): Transition matrix $P^\pi$.
+- `gamma` (*float*): Discount factor $\gamma$.
+- `projected` (*bool*): Whether to project onto support of $d^D$.
 
 **Returns:**
 
-- `Q` (*np.ndarray*): State-action value function $Q^\pi$
-- `info` (*dict*): Solver metadata
+- `Q` (*np.ndarray*): State-action value function $Q^\pi$.
+- `info` (*dict*): Solver metadata.
 
 ```python
 def solve_forward_bellman_equations_approximate(dD_bar, r_bar, P_bar, gamma, projected=False):
@@ -92,16 +92,16 @@ Calls `solve_standard_forward_bellman_equations_approximate` to solve an approxi
 
 **Args:**
 
-- `dD_bar` (*np.ndarray*): Empirical dataset visitation counts $\bar d^D$
-- `r_bar` (*np.ndarray*): Empirical reward totals $\bar r$
-- `P_bar` (*np.ndarray*): Empirical transition counts $\bar P^\pi$
-- `gamma` (*float*): Discount factor $\gamma$
-- `projected` (*bool*): Whether to project onto the support of the dataset distribution $d^D$ before solving the Bellman equations
+- `dD_bar` (*np.ndarray*): Empirical dataset visitation counts $\bar d^D$.
+- `r_bar` (*np.ndarray*): Empirical reward totals $\bar r$.
+- `P_bar` (*np.ndarray*): Empirical transition counts $\bar P^\pi$.
+- `gamma` (*float*): Discount factor $\gamma$.
+- `projected` (*bool*): Whether to project onto the support of the dataset distribution $d^D$ before solving the Bellman equations.
 
 **Returns:**
 
-- `Q_hat` (*np.ndarray*): Estimated state-action value function $Q^\pi$
-- `info` (*dict*): Solver metadata
+- `Q_hat` (*np.ndarray*): Estimated state-action value function $Q^\pi$.
+- `info` (*dict*): Solver metadata.
 
 ```python
 def solve_backward_bellman_equations(d0, dD, P, gamma, modified=False, projected=False):
@@ -111,17 +111,17 @@ Calls `solve_*_backward_bellman_equations`, where `*` is `standard` or `modified
 
 **Args:**
 
-- `d0` (*np.ndarray*): Initial distribution $d^\pi_0$
-- `dD` (*np.ndarray*): Dataset distribution $d^D$
-- `P` (*np.ndarray*): Transition matrix $P^\pi$
-- `gamma` (*float*): Discount factor $\gamma$
-- `modified` (*bool*): Whether to use the modified or standard backward Bellman equations
-- `projected` (*bool*): Whether to project onto the support of the dataset distribution $d^D$ before solving the Bellman equations
+- `d0` (*np.ndarray*): Initial distribution $d^\pi_0$.
+- `dD` (*np.ndarray*): Dataset distribution $d^D$.
+- `P` (*np.ndarray*): Transition matrix $P^\pi$.
+- `gamma` (*float*): Discount factor $\gamma$.
+- `modified` (*bool*): Whether to use the modified or standard backward Bellman equations.
+- `projected` (*bool*): Whether to project onto the support of the dataset distribution $d^D$ before solving the Bellman equations.
 
 **Returns:**
 
-- `w` (*np.ndarray*): Stationary distribution correction $w_{\pi / D}$
-- `info` (*dict*): Solver metadata
+- `w` (*np.ndarray*): Stationary distribution correction $w_{\pi / D}$.
+- `info` (*dict*): Solver metadata.
 
 ```python
 def solve_backward_bellman_equations_approximate(d0_bar, dD_bar, P_bar, n, gamma, modified=False, projected=False):
@@ -131,17 +131,17 @@ Calls `solve_*_backward_bellman_equations`, where `*` is `standard` or `modified
 
 **Args:**
 
-- `d0_bar` (*np.ndarray*): Empirical initial visitation counts $\bar d^\pi_0$
-- `dD_bar` (*np.ndarray*): Empirical dataset visitation counts $\bar d^D$
-- `P_bar` (*np.ndarray*): Empirical transition counts $\bar P^\pi$
-- `n` (*int*): Number of samples $n$
-- `gamma` (*float*): Discount factor $\gamma$
-- `projected` (*bool*): Whether to project onto the support of the dataset distribution $d^D$ before solving the Bellman equations
+- `d0_bar` (*np.ndarray*): Empirical initial visitation counts $\bar d^\pi_0$.
+- `dD_bar` (*np.ndarray*): Empirical dataset visitation counts $\bar d^D$.
+- `P_bar` (*np.ndarray*): Empirical transition counts $\bar P^\pi$.
+- `n` (*int*): Number of samples $n$.
+- `gamma` (*float*): Discount factor $\gamma$.
+- `projected` (*bool*): Whether to project onto the support of the dataset distribution $d^D$ before solving the Bellman equations.
 
 **Returns:**
 
-- `w_hat` (*np.ndarray*): Estimated stationary distribution correction $\hat w_{\pi / D}$
-- `info` (*dict*): Solver metadata
+- `w_hat` (*np.ndarray*): Estimated stationary distribution correction $\hat w_{\pi / D}$.
+- `info` (*dict*): Solver metadata.
 
 ## ⚙️ Utility
 
