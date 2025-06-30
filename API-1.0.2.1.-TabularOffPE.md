@@ -14,7 +14,7 @@ def __init__(self, dataset, n_obs, n_act):
   - `"obs_init"` (*int*): Initial observation (state) $s_0$.
   - `"obs"` (*int*): Observation (state) $s$.
   - `"act"` (*int*): Action $a$.
-  - `"rew"` (*float*): Reward $R(s, a, s')$.
+  - `"rew"` (*float*): Expected reward $r(s, a)$.
   - `"obs_next"` (*int*): Next observation (state) $s'$.
   - `"probs_next"` (*np.ndarray*): Dictionary of next action probabilities under the target policy $\pi(a \mid s')$.
 - `n_obs` (*int*): Number of states.
@@ -37,14 +37,14 @@ Should return the name of the specific estimator class.
 def n_obs(self):
 ```
 
-Number of discrete observations (states).
+Number of discrete observations (states) $|S|$.
 
 ```python
 @property
 def n_act(self):
 ```
 
-Number of discrete actions.
+Number of discrete actions $|A|$.
 
 ```python
 @property
@@ -63,7 +63,7 @@ To be implemented by subclasses.
 
 **Args:**
 
-- `gamma` (*float*): Discount factor in (0, 1].
+- `gamma` (*float*): Discount factor $\gamma \in (0, 1]$.
 - `**kwargs`: Algorithm-specific parameters.
 
 **Returns:**
