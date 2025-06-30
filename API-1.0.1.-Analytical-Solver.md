@@ -5,115 +5,125 @@ The `AnalyticalSolver` class provides a unified interface for solving value func
 ## 🏗️ Constructor
 
 ```python
-AnalyticalSolver(n_obs, n_act)
+def __init__(self, n_obs, n_act):
 ```
 
-**Parameters:**
+**Args:**
 
-- `n_obs` (*int*): Number of states (observations).
-- `n_act` (*int*): Number of discrete actions.
+- `n_obs` (*int*): Number of observations (states) $|S|$
+- `n_act` (*int*): Number of discrete actions $|A|$
 
 Initializes the tabular problem structure and loads model components using the subclass-implemented `get_distributions()` method.
 
-## 📦 Abstract Method
-
 ```python
 @abstractmethod
-def get_distributions(self)
+def get_distributions(self):
 ```
 
-Should return:
+**Returns:**
 
-- `d0`: Initial state distribution vector $d_0(s, a)$.
-- `dD`: Dataset visitation distribution vector $d^D(s, a)$.
-- `P`: Transition matrix $P((s,a),(s',a'))$, a square matrix of dimension $|S \times A|$.
-- `r`: Expected reward vector $r(s, a)$.
+- `distributions` (*tuple*): tuple of distributions:
+    - `d0` (*np.ndarray*): Initial state distribution vector $d_0^\pi(s, a)$
+    - `dD` (*np.ndarray*): Dataset visitation distribution vector $d^D(s, a)$
+    - `P` (*np.ndarray*): Transition matrix $P^\pi((s,a),(s',a'))$, a square matrix of dimension $|S \times A|$
+    - `r` (*np.ndarray*): Expected reward vector $r(s, a)$
 
 > **Note:** You must implement this method in any subclass of `AnalyticalSolver`.
 
-## 📐 Utility
+## 🚀 Solve
 
 ```python
-def get_index(self, obs, act=None)
+def solve_avf(self, gamma, **kwargs):
 ```
 
-Returns a flattened index (or index slice) into the `(obs, act)` space.
+Solves the **action value function** (AVF) via **forward [Bellman equations](API%201.0.0.%20Bellman%20Equations)**.
 
-- If `act` is `None`: returns a slice over all actions for a given observation.
-- Else: returns a scalar index for the `(obs, act)` pair.
+```python
+def solve_sdc(self, gamma, **kwargs):
+```
 
-Note that `d0`, `dD`, `P`, and `r` are vectors (except for `P` which is a matrix) with dimension $|S \times A|$. To get the appropriate index for a state-action pair `(obs, act)`, use this method.
+Solves for the **stationary distribution correction** (SDC) using **backward [Bellman equations](API%201.0.0.%20Bellman%20Equations)**.
 
-## 📊 Solvers
+```python
+solve_pv_primal(gamma, Q):
+```
 
-### `solve_avf(gamma, **kwargs)`
-
-Solves the **action value function** (AVF) via forward Bellman equations.
-
-### `solve_sdc(gamma, **kwargs)`
-
-Solves for the **stationary distribution correction** (SDC) using backward Bellman equations.
-
-### `solve_pv_primal(gamma, Q)`
-
-Computes the policy value from Q-values:
+Computes the policy value from the state-action value function:
 
 $$
-\rho = (1 - \gamma) \cdot \mathbb{E}_{d_0}[Q]
+\rho^\pi = (1 - \gamma) \cdot E_{d_0^\pi}[Q^\pi]
 $$
 
-### `solve_pv_dual(sd)`
+```python
+def solve_pv_dual(sd):
+```
 
 Computes the policy value from the state-action distribution:
 
 $$
-\rho = \mathbb{E}_{d}[r]
+\rho^\pi = E_{d^\pi}[r]
 $$
 
-## 🚀 High-Level Solve
-
 ```python
-def solve(self, gamma, **kwargs)
+def solve(self, gamma, **kwargs):
 ```
 
-**Keyword Args:**
+**Args:**
 
-- `primal_dual`: One of `"dual"`, `"primal"`, or `"both"` (default: `"dual"`).
-- `pv_max_duality_gap`: Maximum allowed difference when comparing primal vs dual (default: `1e-10`).
-- `projected`: Whether to use a projection in Bellman solves (boolean).
+- `gamma` (*float*): Discount factor $\gamma$
+- `primal_dual` (*str*, *kwargs*): One of `"dual"`, `"primal"`, or `"both"`
+- `pv_max_duality_gap` (*float*, *kwargs*): Maximum allowed difference when comparing primal vs. dual
+- `projected` (*bool*, *kwargs*): Whether to use a projection in Bellman solves
 
 **Returns:**
 
-- `rho` (*float*): Estimated policy value.
-- `info` (*dict*): Extra data such as Q-values (`Q`), SDC weights (`w`), and corrected distributions (`d`).
+- `rho` (*float*): Estimated policy value $\rho^\pi$
+- `info` (*dict*): Extra data such as state-action value function $Q^\pi$ (`Q`), stationary distribution correction $w_{\pi / D} (`w`), and stationary distribution $d^\pi$ (`d`)
 
 ## 📉 Error Analysis
 
 ```python
 def errors(
-    gamma,
-    pv_approx=None, vf_approx=None, sdc_approx=None,
-    vf_approx_network=None, sdc_approx_network=None,
-    pv_exact=None, vf_exact=None, sdc_exact=None)
+        self,
+        gamma,
+        pv_approx=None, vf_approx=None, sdc_approx=None,
+        vf_approx_network=None, sdc_approx_network=None,
+        pv_exact=None, vf_exact=None, sdc_exact=None):
 ```
 
 Computes error diagnostics between approximated and exact solutions.
 
-**Returns a `dict` with:**
+**Returns**
 
-- `pv_error`: Absolute error in policy value.
-- `sdc_L1_error`, `sdc_L2_error`: Error norms for the SDC vector.
-- `bellman_L1_error`, `bellman_L2_error`: Bellman equation residuals.
-- `norm_error`: Deviation of \(\sum_s w(s) dD(s)\) from 1.
-- `negativity`: Fraction of mass assigned to negative components in SDC.
+- `errors` (*dict*): Dictionary with entries:
+    - `pv_error`: Absolute error in policy value.
+    - `sdc_L1_error`, `sdc_L2_error`: Error norms for the stationary distribution correction
+    - `bellman_L1_error`, `bellman_L2_error`: Bellman equation residuals
+    - `norm_error`: Deviation of $\sum_{ (s, a) \in S \times A } w_{\pi / D}(s, a) d^D(s, a)$ from $1$
+    - `negativity`: Fraction of mass assigned to negative components in stationary distribution correction
 
-## 🔄 Neural Network Conversion
+## 📐 Utility
 
 ```python
-def network_to_vector(self, network)
+def get_index(self, obs, act=None):
 ```
 
-Converts a `(state, action)` → value network into a flat `(obs, act)` vector by querying it over the entire tabular space.
+**Args:**
+
+- `obs` (*int* or *tensor*): Observation (state) $s$
+- `act` (*int* or *tensor* or *None*): Action $a$
+
+**Returns:**
+
+- `index` (*int* or *tensor* or *tuple*): Flattened index (or index slice), depending on whether `act is None`
+
+Note that `d0`, `dD`, `P`, and `r` are vectors (except for `P` which is a matrix) with dimension $|S \times A|$. To get the appropriate index for a state-action pair `(obs, act)`, use this method.
+
+```python
+def network_to_vector(self, network):
+```
+
+Converts a state-action value network into a flat state-action vector by querying it over the entire tabular space.
 
 ## 🧪 Example
 
