@@ -1,14 +1,14 @@
 # `TabularDice`
 
-`TabularDice` estimates the **policy value** $\rho^\pi$ by first approximating the **stationary distribution correction** $w_{\pi/D}: S \times A \to R_{\geq 0}$ in the tabular setting. It is a **model-based** estimator that leverages auxiliary statistics derived from logged data. It inherits from [`ModelBasedTabularOffPE`](Algorithms:ModelBasedTabularOffPE), but overrides all the necessary base methods.
+`TabularDice` estimates the **policy value** $\rho^\pi$ by first approximating the **stationary distribution correction** $w_{\pi/D}: S \times A \to R_{\geq 0}$ in the tabular setting. It is a **model-based** estimator that leverages auxiliary statistics derived from logged data. It inherits from [`ModelBasedTabularOffPE`](API%201.0.3.1.%20ModelBasedTabularOffPE), but overrides all the necessary base methods.
 
 ## 🧮 Mathematical Formulation
 
 In order to obtain the stationary distribution correction, approximates the **(modified) backward Bellman equations** and solves them directly.
 
-> Dual to `TabularDice`, [`TabularVafe`](Algorithms:TabularVafe) uses the **forward Bellman equations** and the state-action value function $Q^\pi$ to estimate the policy value $\rho^\pi$.
+> Dual to `TabularDice`, [`TabularVafe`](API%201.3.1.1.%20TabularVafe) uses the **forward Bellman equations** and the state-action value function $Q^\pi$ to estimate the policy value $\rho^\pi$.
 
-For further details, refer to the [Bellman Equations](https://github.com/your_project/wiki/Bellman-Equations) wiki page.
+For further details, refer to the [Bellman Equations](API%201.0.0.%20Bellman%20Equations) wiki page.
 
 ## 🚀 Solve
 
@@ -26,7 +26,7 @@ Solves for the stationary distribution correction $w_{\pi / D}$, by using the ap
 
 **Returns:**
 
-- `w_hat` (*np.ndarray*): Approximated stationary distribution correction $w_{\pi / D}$.
+- `w_hat` (*np.ndarray*): Approximated stationary distribution correction $\hat w_{\pi / D}$.
 - `info` (*dict*): Additional metadata from the solver.
 
 ```python
@@ -39,7 +39,7 @@ Estimates the policy value $\rho^\pi$ from the approximated stationary distribut
 
 - `gamma` (*float*): Discount factor $\gamma$.
 - `w_hat` (*np.ndarray*): Approximated stationary distribution correction $\hat w_{\pi / D}$.
-- `weighted` (*bool*): If `True`, divides by $\sum_{(s, a) \in S \times A} w(s, a) d^D(s, a)$ instead of the number of samples.
+- `weighted` (*bool*): Whether to normalize by the sum of weights `np.dot(w, dD)` instead of the number of samples `n`.
 
 **Returns:**
 
