@@ -1,6 +1,15 @@
 # `NeuralDice` (Abstract Base Class)
 
-The `NeuralDice` class defines a unified interface for **continuous stationary distribution correction estimation** (DICE) algorithms. It includes utilities for preprocessing input data, defining neural network architectures, computing losses, and running training loops. It is meant to be extended by specific continuous DICE estimators.
+The `NeuralDice` class defines a unified interface for **continuous stationary distribution correction estimation** (DICE) algorithms. It is meant to be extended by specific continuous DICE estimators, such as:
+- [`NeuralDualDice`](API%202.1.1.%20NeuralDualDice),
+- [`NeuralGenDice`](API%202.1.2.%20NeuralGenDice),
+- [`NeuralGradientDice`](API%202.1.3.%20NeuralGradientDice).
+
+It includes utilities for
+- preprocessing input data,
+- defining neural network architectures,
+- computing losses, and
+- running training loops.
 
 ## 🏗️ Constructor
 
@@ -16,29 +25,29 @@ def __init__(
 
 **Args:**
 
-- `gamma` (*float*): Discount factor $\gamma$
-- `seed` (*int*): Random seed for reproducibility
-- `batch_size` (*int*): Number of samples per batch
-- `learning_rate` (*float* or *tf.keras.optimizers.schedules.LearningRateSchedule*): Learning rate
-- `hidden_dimensions` (*tuple*): Number of neurons per hidden layer in the neural networks
-- `obs_min` (*np.ndarray*): Minimum bounds for observations (states)
-- `obs_max` (*np.ndarray*): Maximum bounds for observations (states)
-- `n_act` (*int*): Number of actions
-- `obs_shape` (*tuple*): Shape of the observation space
+- `gamma` (*float*): Discount factor $\gamma$.
+- `seed` (*int*): Random seed for reproducibility.
+- `batch_size` (*int*): Number of samples per batch.
+- `learning_rate` (*float* or *tf.keras.optimizers.schedules.LearningRateSchedule*): Learning rate.
+- `hidden_dimensions` (*tuple*): Number of neurons per hidden layer in the neural networks.
+- `obs_min` (*np.ndarray*): Minimum bounds for observations (states) $s_\min$.
+- `obs_max` (*np.ndarray*): Maximum bounds for observations (states) $s_\max$.
+- `n_act` (*int*): Number of actions $|A|$.
+- `obs_shape` (*tuple*): Shape of the observation space $S$.
 - `dataset` (*pd.DataFrame*): Dataset with columns:
     - `"obs_init"` (*int*): Initial observation (state) $s_0$.
     - `"obs"` (*int*): Observation (state) $s$.
     - `"act"` (*int*): Action $a$.
     - `"rew"` (*float*): Reward $R(s, a, s')$.
     - `"obs_next"` (*int*): Next observation (state) $s'$.
-    - `"probs_next"` (*np.ndarray*): Dictionary of next action probabilities under the target policy $\pi(a \mid s')$.
-- `preprocess_obs` (*callable*, *optional*): Preprocessing function for observations (states)
-- `preprocess_act` (*callable*, *optional*): Preprocessing function for actions
-- `preprocess_rew` (*callable*, *optional*): Preprocessing function for rewards
-- `dir` (*str*, *optional*): Directory for saving logs
-- `get_recordings` (*callable*, *optional*): Function to get additional logging information
-- `other_hyperparameters` (dict, *optional*): Any other (algorithm specific) hyperparameters to label the logs
-- `save_interval` (*int*, *optional*): Interval (in steps) at which to save logs and model
+    - `"probs_next"` (*np.ndarray*): Array of next action probabilities under the target policy $\pi(a' \mid s')$.
+- `preprocess_obs` (*callable*, *optional*): Preprocessing function for observations (states).
+- `preprocess_act` (*callable*, *optional*): Preprocessing function for actions.
+- `preprocess_rew` (*callable*, *optional*): Preprocessing function for rewards.
+- `dir` (*str*, *optional*): Directory for saving logs.
+- `get_recordings` (*callable*, *optional*): Function to get additional logging information.
+- `other_hyperparameters` (dict, *optional*): Any other (algorithm specific) hyperparameters to label the logs.
+- `save_interval` (*int*, *optional*): Interval (in steps) at which to save logs and model.
 
 > All `preprocess_*` functions should take (a *pd.Series* of) an `obs`, `act`, or `rew` as an argument and return a preprocessed version. For `obs`, `self.preprocess_probs` is applied by default, since `probs` is usually of the same type as `obs`. For `act` and `rew`, no preprocessing is applied by default.
 
@@ -127,11 +136,11 @@ Estimates the policy value $\rho^\pi$ from the approximated stationary distribut
 
 **Args:**
 
-- `weighted` (*bool*): If `True`, normalize using sum of SDC values.
+- `weighted` (*bool*): Whether to normalize by the sum of weights $\sum_{i=1}^n \hat w_{\pi / D}(s_i, a_i)$ instead of the number of samples $n$.
 
 **Returns:**
 
-- `pv` (*float*): Estimated policy value.
+- `pv` (*float*): Estimated policy value $\hat \rho^\pi$.
 
 ## 💵 Loss
 
@@ -140,18 +149,18 @@ Estimates the policy value $\rho^\pi$ from the approximated stationary distribut
 def get_loss(self, v_init, v, v_next, w):
 ```
 
-Should compute and return the training loss for SGDA optimization.
+Should compute and return the training loss $J$ for SGDA optimization.
 
 **Args:**
 
-- `v_init` (*tf.Tensor*): Initial primal value.
-- `v` (*tf.Tensor*): Current primal value.
-- `v_next` (*tf.Tensor*): Next primal value.
-- `w` (*tf.Tensor*): Current dual value.
+- `v_init` (*tf.Tensor*): Initial primal value $v(s_0, a_0)$.
+- `v` (*tf.Tensor*): Current primal value $v(s, a)$.
+- `v_next` (*tf.Tensor*): Next primal value $v(s', a')$.
+- `w` (*tf.Tensor*): Current dual value $w(s, a)$.
 
 **Returns:**
 
-- `loss` (*tf.Tensor*): Loss scalar.
+- `loss` (*tf.Tensor*): Loss scalar $J(v, w)$.
 
 ```python
 @tf.function(jit_compile=True)
@@ -166,17 +175,17 @@ Computes gradients of the loss with respect to all trainable variables using SGD
 
 **Args:**
 
-- `obs_init` (*tf.Tensor*): Initial observations.
-- `obs` (*tf.Tensor*): Current observations.
-- `act` (*tf.Tensor*): Actions.
-- `obs_next` (*tf.Tensor*): Next observations.
-- `probs_init` (*tf.Tensor*): Initial probabilities.
-- `probs_next` (*tf.Tensor*): Next probabilities.
+- `obs_init` (*tf.Tensor*): Initial observations (states) $s_0$.
+- `obs` (*tf.Tensor*): Current observations (states) $s$.
+- `act` (*tf.Tensor*): Actions $a$.
+- `obs_next` (*tf.Tensor*): Next observations (states) $s'$.
+- `probs_init` (*tf.Tensor*): Array of initial action probabilities under the target policy $\pi(a_0 \mid s_0)$.
+- `probs_next` (*tf.Tensor*): Array of next action probabilities under the target policy $\pi(a' \mid s')$.
 - `batch_size` (*int*): Batch size.
 
 **Returns:**
 
-- `result` (*tuple*): `(values, loss, gradients)`
+- `result` (*tuple*): `(values, loss, gradients)`.
 
 ## ⚙️ Utility
 
@@ -230,7 +239,7 @@ Applies preprocessing to raw action probabilities and converts them to a stacked
 
 **Args:**
 
-- `probs` (*any*): Raw action probabilities.
+- `probs` (*float* or *tensor*): Raw action probabilities.
 
 **Returns:**
 
@@ -244,13 +253,13 @@ Returns the state-action value for a specific state-action pair from a value net
 
 **Args:**
 
-- `network` (*ValueNetwork*): Network to query.
-- `obs` (*tf.Tensor*): Preprocessed observation (state) tensor.
-- `act` (*tf.Tensor*): Preprocessed action tensor.
+- `network` (*ValueNetwork*): Network to query, $v$ or $w$.
+- `obs` (*tf.Tensor*): Preprocessed observation (state) tensor $s$.
+- `act` (*tf.Tensor*): Preprocessed action tensor $a$.
 
 **Returns:**
 
-- `value` (*tf.Tensor*): Output from the network.
+- `value` (*tf.Tensor*): Output from the network, $v(s, a)$ or $w(s, a)$.
 
 ```python
 def get_average_value(self, network, obs, probs):
@@ -260,13 +269,13 @@ Computes the expected state-action value for an observation (state) from a value
 
 **Args:**
 
-- `network` (*ValueNetwork*): Value network to query.
-- `obs` (*tf.Tensor*): Observations (states).
-- `probs` (*tf.Tensor*): Action probabilities.
+- `network` (*ValueNetwork*): Value network to query, $v$ or $w$.
+- `obs` (*tf.Tensor*): Observations (states) $s$.
+- `probs` (*tf.Tensor*): Array of action probabilities under the target policy $\pi(a \mid s)$.
 
 **Returns:**
 
-- `average_value` (*tf.Tensor*): Expected output from the network over actions per observation (state).
+- `average_value` (*tf.Tensor*): Expected output from the network, $E_{a \sim \pi(s)}[v(s, a)]$ or $E_{a \sim \pi(s)}[w(s, a)]$.
 
 ```python
 def get_values(
@@ -279,16 +288,16 @@ Queries the relevant networks to return all value components needed for loss com
 
 **Args:**
 
-- `obs_init` (*tf.Tensor*): Initial observations.
-- `obs` (*tf.Tensor*): Current observations.
-- `act` (*tf.Tensor*): Actions taken.
-- `obs_next` (*tf.Tensor*): Next observations.
-- `probs_init` (*tf.Tensor*): Initial probabilities.
-- `probs_next` (*tf.Tensor*): Next probabilities.
+- `obs_init` (*tf.Tensor*): Initial observations (states) $s_0$.
+- `obs` (*tf.Tensor*): Current observations (states) $s$.
+- `act` (*tf.Tensor*): Actions $a$.
+- `obs_next` (*tf.Tensor*): Next observations (states) $s'$.
+- `probs_init` (*tf.Tensor*): Array of initial action probabilities under the target policy $\pi(a_0 \mid s_0)$.
+- `probs_next` (*tf.Tensor*): Array of next action probabilities under the target policy $\pi(a' \mid s')$.
 
 **Returns:**
 
-- `values` (*tuple*): `(v_init, v, v_next, w)` network outputs.
+- `values` (*tuple*): network outputs `(v_init, v, v_next, w)`.
 
 ```python
 def evaluate_step(
@@ -301,17 +310,17 @@ Performs a single optimization step using a batch from the dataset.
 
 **Args:**
 
-- `obs_init` (*tf.Tensor*): Initial observations.
-- `obs` (*tf.Tensor*): Current observations.
-- `act` (*tf.Tensor*): Actions.
-- `obs_next` (*tf.Tensor*): Next observations.
-- `probs_init` (*tf.Tensor*): Initial probabilities.
-- `probs_next` (*tf.Tensor*): Next probabilities.
+- `obs_init` (*tf.Tensor*): Initial observations (states) $s_0$.
+- `obs` (*tf.Tensor*): Current observations (states) $s$.
+- `act` (*tf.Tensor*): Actions $a$.
+- `obs_next` (*tf.Tensor*): Next observations (states) $s'$.
+- `probs_init` (*tf.Tensor*): Array of initial action probabilities under the target policy $\pi(a_0 \mid s_0)$.
+- `probs_next` (*tf.Tensor*): Array of next action probabilities under the target policy $\pi(a' \mid s')$.
 - `batch_size` (*int*): Batch size.
 
 **Returns:**
 
-- `result` (*tuple*): (values, loss, gradients)
+- `result` (*tuple*): `(values, loss, gradients)`.
 
 ```python
 def get_sample(self):
@@ -321,7 +330,7 @@ Samples a training batch from the dataset and applies preprocessing.
 
 **Returns:**
 
-- `sample` (*tuple*): (obs_init, obs, act, obs_next, probs_init, probs_next)
+- `sample` (*tuple*): `(obs_init, obs, act, obs_next, probs_init, probs_next)`.
 
 ## 🧪 Example
 
