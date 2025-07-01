@@ -1,7 +1,32 @@
 # `IS` (Importance Sampling Estimator)
 
-The `IS` class extends the [`OnPE`](Algorithms:OnPE) (On-Policy Evaluation) estimator by incorporating **importance sampling**. It performs **off-policy evaluation** by reweighting returns observed under a behavior policy using importance ratios. This includes both **per-step** and **per-trajectory** importance weights derived from the target and behavior policy probabilities, allowing for the estimation of expected returns under the target policy.
+The `IS` class extends the [`OnPE`](API%201.1.1.%20OnPE) (On-Policy Evaluation) estimator by incorporating **importance sampling**. It performs **off-policy evaluation** by reweighting returns observed under a **behavior policy** using importance ratios. This includes both **per-step** and **per-trajectory importance weights** derived from the target and behavior policy probabilities, allowing for the estimation of expected returns under the **target policy**.
 
+## 🧮 Mathematical Background
+
+Recall the mathematical background for [On-Policy Evaluation](API%201.1.1.%20OnPE) and that the policy ratio product of a trajectory $\tau$ is defined as
+
+$$
+W_{\pi / \pi^D}(\tau)
+\doteq
+\prod_{t=0}^{H-1} \frac{ \pi(a_t \mid s_t) }{ \pi^D(a_t \mid s_t) }.
+$$
+
+For classical off-policy evaluation, we sample trajectories $( \tau_i )_{i=1}^m \sim \pi^D$ and define the simple and weighted importance sampling estimator, respectively,
+
+$$
+\hat \rho^\pi_S
+\doteq
+\frac{1}{m} \sum_{i=1}^m R_i W_i,
+\quad
+\hat \rho^\pi_W
+\doteq
+\frac{1}{M} \sum_{i=1}^m R_i W_i,
+\quad
+M \doteq \sum_{i=1}^m W_i,
+\quad
+W_i \doteq W_{\pi / \pi^{\mathcal D}}(\tau_i).
+$$
 
 ## 🏗️ Constructor
 
@@ -9,21 +34,17 @@ The `IS` class extends the [`OnPE`](Algorithms:OnPE) (On-Policy Evaluation) esti
 def __init__(self, dataset):
 ```
 
-Inherits from `OnPE`, but requires additional dataset columns.
-
 **Args:**
 
 - `dataset` (*pd.DataFrame*): Dataset with columns:
   - `"id"` (*int*): Trajectory ID.
-  - `"t"` (*int*): Timestep $t$ index.
+  - `"t"` (*int*): Timestep index $t$.
   - `"rew"` (*float*): Reward $R(s, a, s')$.
   - `"act"` (*int*): Action $a$.
-  - `"probs"` (*np.ndarray*): Dictionary of action probabilities under the target policy $\pi(a \mid s)$.
-  - `"probs_behavior"` (*np.ndarray*): Dictionary of action probabilities under the **behavior policy** $\pi^D(a \mid s)$.
+  - `"probs"` (*np.ndarray*): Array of action probabilities under the target policy $\pi(a \mid s)$.
+  - `"probs_behavior"` (*np.ndarray*): Array of action probabilities under the behavior policy $\pi^D(a \mid s)$.
 
 ## 📦 Properties
-
-### `dataset`
 
 ```python
 @property
@@ -37,18 +58,10 @@ Returns the current dataset.
 def dataset(self, dataset):
 ```
 
-Additionally to the setter from `OnPE`, it preprocesses the dataset by computing:
+Additionally to the setter from [`OnPE`](API%201.1.1.%20OnPE), it preprocesses the dataset by computing:
 
-- `q`: Per-step importance weights
-  $
-  q_t = \frac{\pi(a_t | s_t)}{\pi^D(a_t | s_t)}
-  $
-- `W`: Per-trajectory importance weights
-  $
-  W = \prod_{t=0}^{H-1} q_t
-  $
-
-This enables per-trajectory reweighting in the final estimate.
+- `q`: Per-step importance weights $q_t = \frac{\pi(a_t | s_t)}{\pi^D(a_t | s_t)}$
+- `W`: Per-trajectory importance weights $W = \prod_{t=0}^{H-1} q_t$
 
 ## 🚀 Solve
 
@@ -60,15 +73,12 @@ Estimates the policy value using importance weighting. This is done by setting `
 
 **Args:**
 
-- `gamma` (*float*): Discount factor.
-
-**Keyword Args:**
-
-- `weighted` (*bool*): Whether to normalize by the sum of weights (`sum(W)`) instead of number of trajectories `m`.
+- `gamma` (*float*): Discount factor $\gamma$.
+- `weighted` (*bool*, *kwargs*): Whether to normalize by the sum of weights `sum(W)` instead of the number of trajectories `m`.
 
 **Returns:**
 
-- `rho_hat` (*float*): Importance-weighted policy value estimate.
+- `rho_hat` (*float*): Estimated policy value $\hat \rho^\pi$.
 - `info` (*dict*): Reserved for future diagnostics.
 
 ## 🧪 Example
