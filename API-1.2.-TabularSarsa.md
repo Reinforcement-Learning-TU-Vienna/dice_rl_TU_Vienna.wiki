@@ -4,7 +4,8 @@
 
 ## 🧮 Mathematical Formulation
 
-In order to obtain the state-action value function, it executes sequental Expected SARSA upates, using dataset samples opposed to online environment interactions:
+In order to obtain the state-action value function, it executes sequential Expected SARSA updates, using dataset samples opposed to online environment interactions:
+
 $$
 \begin{align*}
 Q^{(i+1)}(s, a)
@@ -16,7 +17,7 @@ Q^{(i)}(s, a) + \alpha \left ( r + \gamma E_{a' \sim \pi(s') }[ Q^{(i)}(s', a') 
 \end{align*}
 $$
 
-For further details, refer to [*Sutton & Barto 2018*](http://incompleteideas.net/book/the-book-2nd.html).
+For further details, refer to [Sutton & Barto 2018](http://incompleteideas.net/book/the-book-2nd.html).
 
 ## 🚀 Solve
 
@@ -38,6 +39,7 @@ Solves for the state-action value function $Q^\pi$, by dispatching the learning 
 - `get_metrics` (*callable*, *kwargs*): A metric collector function, taking `(Q, rho)` as arguments and returning a dictionary with *str* as keys and *int* or *float* as values.
 
 **Returns:**
+
 - `Q_hat` (*np.ndarray*): Approximated state-action value function $\hat Q^\pi$.
 - `info` (*dict*): Dictionary containing tracked metrics and additional metadata from the solver.
 
@@ -64,12 +66,12 @@ def get_value(self, vector, obs, act):
 Returns the state-action value for a specific state-action pair from a flat Q-vector.
 
 **Args:**
-- `vector` (*tensor*): Q-value vector.
-- `obs` (*int* or *tensor*): Observation (state).
-- `act` (*int* or *tensor*): Action.
+- `vector` (*tensor*): Q-value vector $Q$.
+- `obs` (*int* or *tensor*): Observation (state) $s$.
+- `act` (*int* or *tensor*): Action $a$.
 
 **Returns:**
-- `value` (*float* or *tensor*): Q-value.
+- `value` (*float* or *tensor*): Q-value $Q(s, a)$.
 
 Make sure that either `obs` and `act` are both *int* or *tensor*.
 
@@ -80,12 +82,14 @@ def get_average_value(self, vector, obs, probs):
 Computes the expected state-action value for a state from a flat Q-vector.
 
 **Args:**
-- `vector` (*tensor*): Q-value vector.
-- `obs` (*int* or *tensor*): Observation (state).
-- `probs` (*np.ndarray*): Action probabilities.
+
+- `vector` (*tensor*): Q-value vector $Q$.
+- `obs` (*int* or *tensor*): Observation (state) $s$.
+- `probs` (*np.ndarray*): Array of action probabilities under the target policy $\pi(a \mid s)$.
 
 **Returns:**
-- `average_value` (*float* or *tensor*): expected Q-value.
+
+- `average_value` (*float* or *tensor*): expected Q-value $E_{a \sim \pi(s)}[Q(s, a)]$.
 
 Make sure that `probs` are shaped according to `obs`, i.e. `probs.shape = obs.shape + n_act`.
 
