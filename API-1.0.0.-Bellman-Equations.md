@@ -100,7 +100,7 @@ Calls `solve_standard_forward_bellman_equations_approximate` to solve an approxi
 
 **Returns:**
 
-- `Q_hat` (*np.ndarray*): Estimated state-action value function $Q^\pi$.
+- `Q_hat` (*np.ndarray*): Estimated state-action value function $\hat Q^\pi$.
 - `info` (*dict*): Solver metadata.
 
 ```python
