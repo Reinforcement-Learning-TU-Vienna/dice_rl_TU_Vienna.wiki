@@ -1,30 +1,37 @@
 # `TabularGradientDice`
 
-`TabularGradientDice` estimates the **policy value** $\rho^\pi$ by first approximating the **stationary distribution correction** $w_{\pi/D}: S \times A \to R_{\geq 0}$ in the tabular setting. It is a **model-based** estimator that leverages auxiliary statistics derived from logged data. It inherits from [`TabularDice`](Algorithms:TabularDice), but overrides the stationary distribution correction solver `solve_sdc`.
+`TabularGradientDice` estimates the **policy value** $\rho^\pi$ by first approximating the **stationary distribution correction** $w_{\pi/D}: S \times A \to R_{\geq 0}$ in the tabular setting. It is a **model-based** estimator that leverages auxiliary statistics derived from logged data. It inherits from [`TabularDice`](API%201.3.1.2.%20TabularDice), but overrides the stationary distribution correction solver `solve_sdc`.
 
 ## 🧮 Mathematical Formulation
 
 In order to obtain the stationary distribution correction, it minimizes the **primal objective** of **GradientDICE**, by setting its derivative to zero and solving the resulting system of linear equations.
 
 The primal objective function used in GradientDICE is:
+
 $$
-J(w) \doteq \frac{1}{2} \left\| (D^D)^{-1} B_T D^D w - w \right\|_{L_2(d^D)}^2 + \frac{\lambda}{2} \left( \mathbb{E}_{(s, a) \sim d^D}[w(s, a)] - 1 \right)^2.
+\begin{align*}
+J(w)
+\doteq \frac{1}{2} E_{(s, a) \sim d^D} \left | (D^D)^{-1} B^\pi_T D^D w(s, a) - w(s, a) \right |^2
++
+\frac{\lambda}{2} \left ( E_{(s, a) \sim d^D}[w(s, a)] - 1 \right )^2.
+\end{align*}
 $$
 
 Note that:
 - $D^D$ is the diagonal matrix of $d^D$, the dataset distribution,
-- $B_T$ is the **backward Bellman operator**,
-- $\lambda$ is a Lagrange multiplier that penalizes deviations of the stationary distribution candidate from 1.
+- $B^\pi_T$ is the **backward Bellman operator**,
+- $\lambda$ is a Lagrange multiplier that penalizes deviations of the expectation of the stationary distribution candidate $w$ under the dataset distribution $d^D$ from $1$.
 
 Minimizing this objective with respect to $w$ yields the solution
-$$
-w_{\pi / D} = w^* \doteq \arg \min J(w).
-$$.
 
-> Similar to `TabularGradientDice`, [`TabularDualDice`](Algorithms:TabularDualDice) also solves for the stationary distribution correction by minimizing a primal objective, albeit the one from **DualDICE**.
+$$
+w_{\pi / D} = w^\ast \doteq \arg \min J(w).
+$$
+
+> Similar to `TabularGradientDice`, [`TabularDualDice`](API%201.3.2.1.%20TabularDualDice) also solves for the stationary distribution correction by minimizing a primal objective, albeit the one from **DualDICE**.
 
 For further details, refer to
-- the [Bellman Equations](https://github.com/your_project/wiki/Bellman-Equations) wiki page,
+- the [Bellman Equations](API%201.0.0.%20Bellman%20Equations) wiki page,
 - the original paper [**GradientDICE: Rethinking State Distribution Correction for Off-Policy Evaluation**](https://arxiv.org/abs/2004.12999).
 
 ## 🚀 Solve
@@ -43,7 +50,7 @@ Solves for the stationary distribution correction $w_{\pi / D}$, by minimizing t
 
 **Returns:**
 
-- `w_hat` (*np.ndarray*): Approximated stationary distribution correction $w_{\pi / D}$.
+- `w_hat` (*np.ndarray*): Approximated stationary distribution correction $\hat w_{\pi / D}$.
 - `info` (*dict*): Contains additional metadata from the solver.
 
 > $\lambda$ is passed as `lamda` in the Python code due to the reserved keyword `lambda` in Python.
@@ -58,7 +65,7 @@ Estimates the policy value $\rho^\pi$ from the approximated stationary distribut
 
 - `gamma` (*float*): Discount factor $\gamma$.
 - `w_hat` (*np.ndarray*): Approximated stationary distribution correction $\hat w_{\pi / D}$.
-- `weighted` (*bool*): If `True`, divides by $\sum_{(s, a) \in S \times A} w(s, a) d^D(s, a)$ instead of the number of samples.
+- `weighted` (*bool*): Whether to normalize by the sum of weights `np.dot(w, dD)` instead of the number of samples `n`.
 
 **Returns:**
 
