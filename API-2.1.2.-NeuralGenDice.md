@@ -33,7 +33,7 @@ $$
 The new **norm regularization term** $N(w, u; s, a)$ and **coefficient** $\lambda$ for the divergence are:
 
 $$
-N(w, u; s, a) \doteq \lambda \left ( u ( w(s, a) - 1 ) - \frac{1}{2} u^2 \right ), \quad \lambda \geq 0
+N(w, u; s, a) \doteq \lambda \left ( u ( w(s, a) - 1 ) - \frac{1}{2} u^2 \right ), \quad \lambda \geq 0.
 $$
 
 The norm variable $u$ is an additional parameter learned by the model.
