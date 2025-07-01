@@ -1,14 +1,14 @@
 # `TabularVafe`
 
-`TabularVafe` estimates the **policy value** $\rho^\pi$ by first approximating the **state-action value function** $Q^\pi: S \times A \to R$ in the tabular setting. It is a **model-based** estimator that leverages auxiliary statistics derived from logged data. It inherits from [`ModelBasedTabularOffPE`](Algorithms:ModelBasedTabularOffPE), but overrides all the necessary base methods.
+`TabularVafe` estimates the **policy value** $\rho^\pi$ by first approximating the **state-action value function** $Q^\pi: S \times A \to R$ in the tabular setting. It is a **model-based** estimator that leverages auxiliary statistics derived from logged data. It inherits from [`ModelBasedTabularOffPE`](API%201.0.3.1.%20ModelBasedTabularOffPE), but overrides all the necessary base methods.
 
 ## 🧮 Mathematical Formulation
 
-In order to obtain the state-action value function, approximates the **forward Bellman equations** and solves them directly.
+In order to obtain the state-action value function, `TabulaVafe` approximates the **forward Bellman equations** and solves them directly.
 
-> Dual to `TabulaVafe`, [`TabularDice`](Algorithms:TabularDice) uses the **backward Bellman equations** and the stationary distribution correction $w_{\pi / D}$ to estimate the policy value $\rho^\pi$.
+> Dual to `TabulaVafe`, [`TabularDice`](API%201.3.1.2.%20TabularDice) uses the **backward Bellman equations** and the stationary distribution correction $w_{\pi / D}$ to estimate the policy value $\rho^\pi$.
 
-For further details, refer to the [Bellman Equations](https://github.com/your_project/wiki/Bellman-Equations) wiki page.
+For further details, refer to the [Bellman Equations](API%201.0.0.%20Bellman%20Equations) wiki page.
 
 ## 🚀 Solve
 
@@ -27,7 +27,6 @@ Solves for the state-action value function $Q^\pi$, by using the approximate for
 
 - `Q_hat` (*np.ndarray*): Approximated state-action value function $\hat Q^\pi$.
 - `info` (*dict*): Additional metadata from the solver.
-
 
 ```python
 def solve_pv(self, gamma, Q_hat, info):
