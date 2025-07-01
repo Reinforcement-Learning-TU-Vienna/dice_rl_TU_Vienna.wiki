@@ -2,6 +2,31 @@
 
 The `OnPE` class implements a simple **On-Policy Evaluation** estimator for tabular trajectories. It performs evaluation using **Monte Carlo returns** by averaging discounted rewards observed in logged on-policy data. This class estimates the expected return of a policy based solely on the empirical returns from trajectories collected under the same policy.
 
+## 🧮 Mathematical Background
+
+Recall that the return of a trajectory $\tau$ is defined as
+
+$$
+R^\gamma(\tau)
+\doteq
+\begin{cases}
+    (1 - \gamma) \sum_{t=0}^{H-1} \gamma^t r_t,
+    & 0 < \gamma < 1, \\
+    \frac{1}{H} \sum_{t=0}^{H-1} r_t,
+    & \gamma = 1. \\
+\end{cases}
+$$
+
+When performing on-policy evaluation, we sample a dataset of trajectories $( \tau_i )_{i=1}^m \sim \pi$. Then we consider the on-policy estimator
+
+$$
+\hat \rho^\pi
+\doteq
+\frac{1}{m} \sum_{i=1}^m R_i,
+\quad
+R_i \doteq R^\gamma(\tau_i).
+$$
+
 ## 🏗️ Constructor
 
 ```python
@@ -12,10 +37,8 @@ def __init__(self, dataset):
 
 - `dataset` (*pd.DataFrame*): Dataset with columns:
   - `"id"` (*int*): Trajectory ID.
-  - `"t"` (*int*): Timestep $t$ index.
+  - `"t"` (*int*): Timestep index $t$.
   - `"rew"` (*float*): Reward $R(s, a, s')$.
-
-The dataset setter method is executed.
 
 ## 📦 Properties
 
@@ -45,17 +68,14 @@ Estimates the policy value from the dataset using discounted rewards.
 
 **Args:**
 
-- `gamma` (*float*): Discount factor, between 0 and 1, including 1.
-
-**Keyword Args:**
-
-- `scale` (*bool*, default `True`): Whether to scale the estimate by `(1 - gamma)` if `gamma < 1`, or by inverse trajectory lengths `1/H` if `gamma == 1`.
-- `W` (*float* or *np.ndarray*, default `1`): Optional sample weights.
-- `m` (*int* or *float*, default number of trajectories): Normalization factor for averaging.
+- `gamma` (*float*): Discount factor $\gamma$.
+- `scale` (*bool*, *kwargs*): Whether to scale the returns by `(1 - gamma)` if `gamma < 1`, or by inverse trajectory lengths `1/H` if `gamma == 1`.
+- `W` (*float* or *np.ndarray*, *kwargs*): Optional weights for returns $R_i$.
+- `m` (*int* or *float*, *kwargs*): Normalization factor for averaging $m$.
 
 **Returns:**
 
-- `rho_hat` (*float*): Estimated policy value.
+- `rho_hat` (*float*): Estimated policy value $\hat \rho^\pi$.
 - `info` (*dict*): Empty dictionary (reserved for compatibility).
 
 ## 🧪 Example Usage
