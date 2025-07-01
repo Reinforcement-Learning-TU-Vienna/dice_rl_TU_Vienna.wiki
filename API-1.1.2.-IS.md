@@ -74,7 +74,7 @@ Estimates the policy value using importance weighting. This is done by setting `
 **Args:**
 
 - `gamma` (*float*): Discount factor $\gamma$.
-- `weighted` (*bool*, *kwargs*): Whether to normalize by the sum of weights `sum(W)` instead of the number of trajectories `m`.
+- `weighted` (*bool*, *kwargs*): Whether to normalize by the sum of weights `np.sum(W)` instead of the number of trajectories `m`.
 
 **Returns:**
 
