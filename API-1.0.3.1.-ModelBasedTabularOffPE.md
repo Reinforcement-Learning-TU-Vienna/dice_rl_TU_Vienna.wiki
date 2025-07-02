@@ -14,7 +14,13 @@ def __init__(self, dataset, n_obs, n_act, path=None, verbosity=0, auxiliary_esti
 
 **Args:**
 
-- `dataset` (*pd.DataFrame*): See [Dataset and Policies](Dataset%20and%20Policies).
+- `dataset` (*pd.DataFrame*): Dataset with columns:
+    - `obs_init` (*int* or *NDArray[float]*): Initial observation (state) $s_0$.
+    - `obs` (*int* or *NDArray[float]*): Current observation (state) $s$.
+    - `act` (*int*): Action $a$.
+    - `rew` (*float*): Reward $R(s, a, s')$.
+    - `obs_next` (*int* or *NDArray[float]*): Next observation (state) $s'$.
+    - `probs_next_evaluation` or `probs_next` (*NDArray[float]*): Action probabilities under the target policy at the next state $\pi(\cdot \mid s')$.
 - `n_obs` (*int*): Number of states $|S|$.
 - `n_act` (*int*): Number of actions $|A|$.
 - `path` (*str*, optional): Path to load/save estimates.
