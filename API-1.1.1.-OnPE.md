@@ -36,13 +36,11 @@ def __init__(self, dataset):
 **Args:**
 
 - `dataset` (*pd.DataFrame*): Dataset with columns:
-  - `"id"` (*int*): Trajectory ID.
-  - `"t"` (*int*): Timestep index $t$.
-  - `"rew"` (*float*): Reward $R(s, a, s')$.
+    - `id` (*int*): Episode identifier.
+    - `t` (*int*): Time step index $t$.
+    - `rew` (*float*): Reward $R(s, a, s')$.
 
 ## 📦 Properties
-
-### `dataset`
 
 ```python
 @property
