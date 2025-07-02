@@ -2,8 +2,6 @@
 
 Welcome to the `dice_rl_TU_Vienna` wiki! 🥳 Here we provide documentation for our policy evaluation API.
 
----
-
 ## ⚠️ A Technical Remark
 
 Note that the policy value is defined as
@@ -21,18 +19,14 @@ DICE-based methods are designed for infinite-horizon settings. If your environme
 **Before using the library in depth, we strongly recommend reading the documentation carefully — especially the [Background](Background) section — to understand key assumptions and concepts.**
 You may also benefit from reviewing the example project linked below for a concrete application.
 
----
-
 ## 📚 Documentation Overview
 
 Jump directly to:
 
 - [Background](Background) — Key assumptions, estimators, and Bellman equations.
-- [Dataset and Policies](Dataset-and-Policies) — Required dataset structure and policy representation.
+- [Dataset and Policies](Dataset%20and%20Policies) — Required dataset structure and policy representation.
 - [Hyperparameters](Hyperparameters) — Configuration details for DICE estimators.
 - [Algorithms](Algorithms) — List of implemented algorithms and their expected input formats.
-
----
 
 ## 🔬 Application Example
 
