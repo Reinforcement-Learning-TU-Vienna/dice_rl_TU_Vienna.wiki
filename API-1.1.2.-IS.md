@@ -37,12 +37,12 @@ def __init__(self, dataset):
 **Args:**
 
 - `dataset` (*pd.DataFrame*): Dataset with columns:
-  - `"id"` (*int*): Trajectory ID.
-  - `"t"` (*int*): Timestep index $t$.
-  - `"rew"` (*float*): Reward $R(s, a, s')$.
-  - `"act"` (*int*): Action $a$.
-  - `"probs"` (*np.ndarray*): Array of action probabilities under the target policy $\pi(a \mid s)$.
-  - `"probs_behavior"` (*np.ndarray*): Array of action probabilities under the behavior policy $\pi^D(a \mid s)$.
+    - `id` (*int*): Episode identifier.
+    - `t` (*int*): Time step index $t$.
+    - `act` (*int*): Action $a$.
+    - `rew` (*float*): Reward $R(s, a, s')$.
+    - `probs_evaluation` or `probs` (*NDArray[float]*): Action probabilities under the target policy at the current state $\pi(\cdot \mid s)$.
+    - `probs_behavior` (*NDArray[float]*): Action probabilities under the behavior policy at the current state $\pi^D(\cdot \mid s)$.
 
 ## 📦 Properties
 
