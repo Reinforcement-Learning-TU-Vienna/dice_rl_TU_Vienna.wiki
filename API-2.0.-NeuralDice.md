@@ -35,12 +35,12 @@ def __init__(
 - `n_act` (*int*): Number of actions $|A|$.
 - `obs_shape` (*tuple*): Shape of the observation space $S$.
 - `dataset` (*pd.DataFrame*): Dataset with columns:
-    - `"obs_init"` (*int*): Initial observation (state) $s_0$.
-    - `"obs"` (*int*): Observation (state) $s$.
-    - `"act"` (*int*): Action $a$.
-    - `"rew"` (*float*): Reward $R(s, a, s')$.
-    - `"obs_next"` (*int*): Next observation (state) $s'$.
-    - `"probs_next"` (*np.ndarray*): Array of next action probabilities under the target policy $\pi(a' \mid s')$.
+    - `obs_init` (*int* or *NDArray[float]*): Initial observation (state) $s_0$.
+    - `obs` (*int* or *NDArray[float]*): Current observation (state) $s$.
+    - `act` (*int*): Action $a$.
+    - `rew` (*float*): Reward $R(s, a, s')$.
+    - `obs_next` (*int* or *NDArray[float]*): Next observation (state) $s'$.
+    - `probs_next_evaluation` or `probs_next` (*NDArray[float]*): Action probabilities under the target policy at the next state $\pi(\cdot \mid s')$.
 - `preprocess_obs` (*callable*, *optional*): Preprocessing function for observations (states).
 - `preprocess_act` (*callable*, *optional*): Preprocessing function for actions.
 - `preprocess_rew` (*callable*, *optional*): Preprocessing function for rewards.
