@@ -11,8 +11,8 @@ def __init__(self, dataset, n_obs, n_act):
 **Args:**
 
 - `dataset` (*pd.DataFrame*): See [Dataset and Policies](Dataset%20and%20Policies).
-- `n_obs` (*int*): Number of states.
-- `n_act` (*int*): Number of actions.
+- `n_obs` (*int*): Number of states $|S|$.
+- `n_act` (*int*): Number of actions $|A|$.
 
 Initializes an [`Indexer`](API%201.0.2.2.%20Indexer) instance as `self.indexer` to map `(obs, act)` pairs to flattened indices.
 
