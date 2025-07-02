@@ -19,6 +19,27 @@ $$
 
 For further details, refer to [Sutton & Barto 2018](http://incompleteideas.net/book/the-book-2nd.html).
 
+## 🏗️ Constructor
+
+```python
+def __init__(self, dataset, n_obs, n_act):
+```
+
+**Args:**
+
+- `dataset` (*pd.DataFrame*): Dataset with columns:
+    - `id` (*int*): Episode identifier.
+    - `t` (*int*): Time step index $t$.
+    - `obs_init` (*int* or *NDArray[float]*): Initial observation (state) $s_0$.
+    - `obs` (*int* or *NDArray[float]*): Current observation (state) $s$.
+    - `act` (*int*): Action $a$.
+    - `rew` (*float*): Reward $R(s, a, s')$.
+    - `obs_next` (*int* or *NDArray[float]*): Next observation (state) $s'$.
+    - `probs_init_evaluation` or `probs_init` (*NDArray[float]*): Action probabilities under the target policy at the initial state $\pi(\cdot \mid s_0)$.
+    - `probs_next_evaluation` or `probs_next` (*NDArray[float]*): Action probabilities under the target policy at the next state $\pi(\cdot \mid s')$.
+- `n_obs` (*int*): Number of states $|S|$.
+- `n_act` (*int*): Number of actions $|A|$.
+
 ## 🚀 Solve
 
 ```python
@@ -49,7 +70,13 @@ Either `n_steps` or `n_epochs` must be provided, but not both.
 def solve_pv(self, gamma, Q_hat):
 ```
 
-Estimates the policy value $\rho^\pi$ from the approximated state-action value function $\hat Q^\pi$. Depending on whether the dataset is provided purely via samples or episodes, i.e. `"t"` is part of `dataset.columns`, all samples or merely those indexed with `dataset["t"] == 0` are used.
+Estimates the policy value $\rho^\pi$ from the approximated state-action value function $\hat Q^\pi$ via
+
+$$
+\hat \rho^\pi \doteq (1 - \gamma) \frac{1}{n} \sum_{i=1}^n E_{ a_0 \sim \pi(s_0) }[ Q(s_0, a_0) ].
+$$
+
+Depending on whether the dataset is provided purely via samples or episodes, i.e. `"t"` is part of `dataset.columns`, all samples or merely those indexed with `dataset["t"] == 0` are used.
 
 ```python
 def solve(self, gamma, **kwargs):
