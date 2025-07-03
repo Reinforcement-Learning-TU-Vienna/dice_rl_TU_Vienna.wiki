@@ -5,7 +5,7 @@
 ### `gamma`
 
 - Type: *float*.
-- Description: The most salient hyperparameter is the discount factor $\gamma$, which enables the manipulation of the relative importance assigned to rewards accumulated at later stages of a trajectory.
+- Description: The most salient hyperparameter is the discount factor $\gamma \in (0, 1]$, which enables the manipulation of the relative importance assigned to rewards accumulated at later stages of a trajectory.
 - Algorithms:
 [`OnPE`](API%201.1.1.%20OnPE),
 [`IS`](API%201.1.2.%20IS),
@@ -21,7 +21,7 @@
 ### `lamda`
 
 - Type: *float*.
-- Description: The primal objectives of GenDICE and GradientDICE also include the norm penalty coefficient $\lambda$. This coefficient determines the extent to which the approximate stationary distribution correction $\hat w_{\pi / D}$ should be penalized, when its expected value under the dataset distribution $d^D$ deviates from one.
+- Description: The primal objectives of GenDICE and GradientDICE also include the norm penalty coefficient $\lambda \geq 0$. This coefficient determines the extent to which the approximate stationary distribution correction $\hat w_{\pi / D}$ should be penalized, when its expected value under the dataset distribution $d^D$ deviates from one.
 - Algorithms:
 [`TabularGradientDice`](API%201.3.2.2.%20TabularGradientDice),
 [`NeuralGenDice`](API%202.1.2.%20NeuralGenDice),
