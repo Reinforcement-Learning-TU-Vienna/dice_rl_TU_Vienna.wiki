@@ -15,10 +15,10 @@ These algorithms operate in environments with **discrete state and action spaces
 - [`OnPE`](API%201.1.1.%20OnPE): On-policy evaluation using Monte Carlo returns.
 - [`IS`](API%201.1.2.%20IS): Off-policy evaluation using importance sampling.
 - [`TabularSarsa`](API%201.2.%20TabularSarsa): Off-policy Expected SARSA using a fixed dataset.
-- [`TabularVafe`](API%201.3.1.1.%20TabularVafe): Estimates the state-action value function vector $\vec Q^\pi$ with an approximate linear equation system of the forward Bellman equations
+- [`TabularVafe`](API%201.3.1.1.%20TabularVafe): Estimates the state-action value function vector $\vec Q^\pi$ with an approximate linear equation system of the forward Bellman equations.
 - [`TabularDice`](API%201.3.1.2.%20TabularDice): Estimates the stationary distribution correction vector $\vec w_{\pi / D}$ with an approximate linear equation system of the backward Bellman equations.
-- [`TabularDualDice`](API%201.3.2.1.%20TabularDualDice): Sets the gradient of the primal objective of DualDICE to zero.
-- [`TabularGradientDice`](API%201.3.2.2.%20TabularGradientDice): Sets the gradient of the primal objective of GradientDICE to zero.
+- [`TabularDualDice`](API%201.3.2.1.%20TabularDualDice): Solve for the stationary point of the primal objective of DualDICE.
+- [`TabularGradientDice`](API%201.3.2.2.%20TabularGradientDice): Solve for the stationary point of the primal objective of GradientDICE.
 
 ## 🧠 Neural Algorithms
 
